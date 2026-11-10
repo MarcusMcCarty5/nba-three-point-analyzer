@@ -10,7 +10,7 @@ The first version of this project will focus on collecting and analyzing NBA tea
 
 The MVP will include:
 
-- Collecting NBA team statistics through the NBA Stats CSV Files.
+- Collecting NBA team statistics through NBA Statistics CSV Files.
 - Retrieving three-point attempts, makes, percentages, and winning percentages.
 - Organizing and storing statistics in CSV files.
 - Cleaning and preparing data using Pandas.
