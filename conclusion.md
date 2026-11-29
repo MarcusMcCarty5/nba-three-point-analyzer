@@ -1,10 +1,14 @@
 # Project Conclusion
 ## Overview
+Project Conclusion
+Overview
+
 The NBA Three-Point Strategy Analyzer successfully completed its MVP by collecting, organizing, and analyzing NBA team statistics to evaluate the relationship between three-point performance and team success.
 
 Using Python, Pandas, NumPy, and Matplotlib, the project examined offensive and defensive three-point attempts, makes, and percentages in relation to team wins. The collected statistics were stored in CSV files and processed to create visualizations and calculate correlations.
 
 ## Findings
+Findings
 
 One of the main goals of this project was to determine whether offensive three-point production or defensive three-point prevention had a stronger relationship with winning.
 
