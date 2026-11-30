@@ -1,16 +1,23 @@
 import pandas as pd
-import numpy as np
 import matplotlib.pyplot as plt
 
 def main():
     print("NBA Three-Point Strategy Analyzer")
     print("---------------------------------")
+
+    # intitializing dataframes from csv files
+
+    try:
    
-    offensive_df = pd.read_csv("data/offense.csv")
+        offensive_df = pd.read_csv("data/offense.csv")
 
-    defensive_df = pd.read_csv("data/defense.csv") 
+        defensive_df = pd.read_csv("data/defense.csv") 
 
-    records_df = pd.read_csv("data/records.csv")
+        records_df = pd.read_csv("data/records.csv")
+
+    except FileNotFoundError:
+        print("Error: One or more CSV files could not be found.")
+        return
 
     offensive_df["Team"] = offensive_df["Team"].str.replace("*", "", regex=False)
 
@@ -26,6 +33,8 @@ def main():
 
     cleaned_df = finished_df[["Team", "Abbreviation", "3P_x", "3PA_x", "3P_y", "3PA_y", "W", "L"]] 
 
+    # cleaning the data to make it easier to use
+
     cleaned_df = cleaned_df.rename(columns={
     "Abbreviation" : "Abbreviation", 
     "3P_x" : "3PM", 
@@ -37,10 +46,15 @@ def main():
     })
 
     cleaned_df.to_csv("data/team_stats.csv", index=False)
+    
+    # initializing playoff teams for later   
+
     playoff_teams = ["OKC", "SAS", "DEN", "LAL",
         "HOU", "MIN", "POR", "PHX",
         "DET", "BOS", "NYK", "CLE",
         "TOR", "ATL", "PHI", "ORL"]
+
+    # creating scatterplots
 
     offensive_3PA_correlation = cleaned_df["3PA"].corr(cleaned_df["Wins"])
     plt.figure()
@@ -163,6 +177,8 @@ def main():
     plt.tight_layout(rect=[0, 0.04, 1, 1])
     plt.savefig("docs/net/net_3P_pct_scatterplot.png")
     plt.show()
+
+    # branched scatterplot
 
     playoff_df = cleaned_df[cleaned_df["Abbreviation"].isin(playoff_teams)]
     non_playoff_df = cleaned_df[~cleaned_df["Abbreviation"].isin(playoff_teams)]
