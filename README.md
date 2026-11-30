@@ -168,3 +168,16 @@ After completing the MVP, I may expand the project with the following features:
 6. [x] Analyze defensive three-point performance.
 7. [x] Compare offensive and defensive effectiveness.
 8. [x] Create visualizations and finalize the program.
+
+## Video Walkthrough
+
+A video walkthrough demonstrating the NBA Three-Point Strategy Analyzer, including:
+
+- The project's goal and problem statement.
+- The three CSV input files.
+- Running the program using `main.py`.
+- Offensive, defensive, and net three-point scatterplots.
+- The playoff vs. non-playoff team comparison.
+- Key findings and conclusions.
+
+**Video Link:** https://youtu.be/7IKsFjsX0KI
