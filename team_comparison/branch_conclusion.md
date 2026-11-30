@@ -25,3 +25,9 @@ This branch expanded the original project by introducing a comparison between pl
 The most interesting finding was that playoff teams generally had a positive net three-point percentage differential, while non-playoff teams generally had a negative net differential. I also found that the relationship between net three-point percentage differential and wins was much stronger among non-playoff teams.
 
 Overall, this branch provided another perspective on the relationship between three-point efficiency and NBA team success. It also gives the original project a stronger foundation for future improvements and a potential Version 2.0.
+
+## Visualization
+
+The following scatterplot compares playoff and non-playoff teams using net three-point percentage differential and total wins.
+
+![Playoff vs. Non-Playoff Net 3P% Scatterplot](comparisons/playoff_net_3P_pct_scatterplot.png)
