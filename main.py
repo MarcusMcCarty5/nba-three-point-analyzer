@@ -193,7 +193,7 @@ def main():
             f"Playoff Correlation: {playoff_corr:.3f} | Non-Playoff Correlation: {non_playoff_corr:.3f}",
             ha="center")
     plt.tight_layout(rect=[0, 0.08, 1, 0.95])
-    plt.savefig("docs/comparisons/playoff_net_3P_pct_scatterplot.png")
+    plt.savefig("team_comparison/comparisons/playoff_net_3P_pct_scatterplot.png")
     plt.show()
 
 if __name__ == "__main__":
