@@ -26,7 +26,7 @@ After completing the MVP, I may expand the project with the following features:
 - **Individual Player Analysis:** Incorporate individual player statistics to evaluate how specific players impact team success.
 - **Multiple Season Analysis:** Analyze multiple NBA seasons to identify changes in three-point strategies over time.
 - **Additional Visualizations:** Create more graphs to make statistical trends easier to understand.
-- **Team Strategy Comparisons:** Compare teams based on different three-point strategies and playing styles.
+- [x] **Team Strategy Comparisons:** Compare teams based on different three-point strategies and playing styles.
 
 ## Tech Stack
 
