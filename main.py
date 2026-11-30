@@ -37,6 +37,10 @@ def main():
     })
 
     cleaned_df.to_csv("data/team_stats.csv", index=False)
+    playoff_teams = ["OKC", "SAS", "DEN", "LAL",
+        "HOU", "MIN", "POR", "PHX",
+        "DET", "BOS", "NYK", "CLE",
+        "TOR", "ATL", "PHI", "ORL"]
 
     offensive_3PA_correlation = cleaned_df["3PA"].corr(cleaned_df["Wins"])
     plt.figure()
@@ -160,6 +164,37 @@ def main():
     plt.savefig("docs/net/net_3P_pct_scatterplot.png")
     plt.show()
 
+    playoff_df = cleaned_df[cleaned_df["Abbreviation"].isin(playoff_teams)]
+    non_playoff_df = cleaned_df[~cleaned_df["Abbreviation"].isin(playoff_teams)]
+
+    playoff_corr = playoff_df["3P% Differential"].corr(playoff_df["Wins"])
+    non_playoff_corr = non_playoff_df["3P% Differential"].corr(non_playoff_df["Wins"])
+
+    plt.figure()
+    plt.scatter(playoff_df["3P% Differential"], playoff_df["Wins"], color="blue", label="Playoff Teams")
+    plt.scatter(non_playoff_df["3P% Differential"], non_playoff_df["Wins"],
+         color="orange", label="Non-Playoff Teams")
+    plt.axvline(0)
+    plt.axhline(41)
+
+    for index, row in playoff_df.iterrows():
+        plt.annotate(row["Abbreviation"],
+            (row["3P% Differential"], row["Wins"]))
+
+    for index, row in non_playoff_df.iterrows():
+        plt.annotate(row["Abbreviation"],
+            (row["3P% Differential"], row["Wins"]))
+
+    plt.legend()
+    plt.xlabel("Net 3-Point Percentage Differential")
+    plt.ylabel("Total Wins")
+    plt.title("Net Three-Point Percentage Differential vs. Team Wins")
+    plt.figtext(0.5, 0.02,
+            f"Playoff Correlation: {playoff_corr:.3f} | Non-Playoff Correlation: {non_playoff_corr:.3f}",
+            ha="center")
+    plt.tight_layout(rect=[0, 0.08, 1, 0.95])
+    plt.savefig("docs/comparisons/playoff_net_3P_pct_scatterplot.png")
+    plt.show()
 
 if __name__ == "__main__":
     main()
