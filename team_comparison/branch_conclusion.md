@@ -1,12 +1,12 @@
-Branch Conclusion
+# Branch Conclusion
 
-Overview
+## Overview
 
 The purpose of this branch was to expand the original NBA Three-Point Strategy Analyzer by comparing playoff teams against non-playoff teams. Instead of analyzing all 30 teams as one group, I separated them into two groups and compared their net three-point percentage differentials and win totals.
 
 Using Python, Pandas, NumPy, and Matplotlib, I created a new scatterplot displaying all 30 teams with different colors for playoff and non-playoff teams. Each point was labeled with its team's abbreviation, and the graph included reference lines at 0.000 net three-point percentage differential and 41 wins. I also calculated the average wins, average net three-point percentage differential, and correlation for each group.
 
-Findings
+## Findings
 
 The first major finding was the difference in average wins between the two groups. Playoff teams averaged 51.5 wins, while non-playoff teams averaged 29 wins. This established a clear difference in overall team success between the groups.
 
@@ -18,7 +18,7 @@ The correlation calculations revealed another interesting difference between the
 
 Overall, the results suggest that three-point shooting efficiency is related to team success, particularly when comparing teams that did not qualify for the playoffs. However, correlation does not establish causation, and these results do not prove that improving three-point percentage alone will lead to more wins.
 
-Final Thoughts
+## Final Thoughts
 
 This branch expanded the original project by introducing a comparison between playoff and non-playoff teams. I was able to build on the original data-processing and visualization work while learning how to separate Pandas DataFrames using .isin(), label individual points on a scatterplot, and calculate correlations for separate groups.
 
